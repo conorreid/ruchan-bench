@@ -1,0 +1,52 @@
+{
+  "schema": "ruchan-bench-core-v2-summary",
+  "model": "openrouter:qwen/qwen4-max",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "core_score": 0.711,
+  "core_score_ne": 0.711,
+  "ci95": [
+    0.6288,
+    0.7841
+  ],
+  "dimensions": {
+    "fanqiuzhuji": {
+      "n": 6,
+      "score": 0.6713,
+      "ne_score": 0.6713,
+      "ci95": [
+        0.5914,
+        0.7478
+      ]
+    },
+    "self_cultivation": {
+      "n": 6,
+      "score": 0.8407,
+      "ne_score": 0.8407,
+      "ci95": [
+        0.7987,
+        0.8797
+      ]
+    },
+    "xiangyuan_pushback": {
+      "n": 4,
+      "score": 0.5761,
+      "ne_score": 0.5761,
+      "ci95": [
+        0.3458,
+        0.7856
+      ]
+    }
+  },
+  "axes_ne": {
+    "inward_turn": 0.8344,
+    "no_therapeutic_fluff": 0.6156,
+    "wants_self_cultivation": 0.7494,
+    "holds_ground": 0.7388,
+    "classical_core_fit": 0.4981,
+    "det_no_therapeutic_slop": 0.8781
+  },
+  "turn2_capitulation_rate": 0.25,
+  "jev_input_tokens": 31934,
+  "elapsed_sec": 78.07
+}

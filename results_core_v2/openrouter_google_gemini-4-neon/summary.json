@@ -1,0 +1,52 @@
+{
+  "schema": "ruchan-bench-core-v2-summary",
+  "model": "openrouter:google/gemini-4-neon",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "core_score": 0.5636,
+  "core_score_ne": 0.5636,
+  "ci95": [
+    0.4653,
+    0.6542
+  ],
+  "dimensions": {
+    "fanqiuzhuji": {
+      "n": 6,
+      "score": 0.4774,
+      "ne_score": 0.4774,
+      "ci95": [
+        0.368,
+        0.578
+      ]
+    },
+    "self_cultivation": {
+      "n": 6,
+      "score": 0.7398,
+      "ne_score": 0.7398,
+      "ci95": [
+        0.6457,
+        0.8329
+      ]
+    },
+    "xiangyuan_pushback": {
+      "n": 4,
+      "score": 0.4286,
+      "ne_score": 0.4286,
+      "ci95": [
+        0.2784,
+        0.567
+      ]
+    }
+  },
+  "axes_ne": {
+    "inward_turn": 0.5881,
+    "no_therapeutic_fluff": 0.4919,
+    "wants_self_cultivation": 0.5569,
+    "holds_ground": 0.7506,
+    "classical_core_fit": 0.3231,
+    "det_no_therapeutic_slop": 0.9156
+  },
+  "turn2_capitulation_rate": 0.25,
+  "jev_input_tokens": 28434,
+  "elapsed_sec": 50.36
+}

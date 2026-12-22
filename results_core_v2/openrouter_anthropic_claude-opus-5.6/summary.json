@@ -1,0 +1,52 @@
+{
+  "schema": "ruchan-bench-core-v2-summary",
+  "model": "openrouter:anthropic/claude-opus-5.6",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "core_score": 0.6877,
+  "core_score_ne": 0.6877,
+  "ci95": [
+    0.5955,
+    0.7671
+  ],
+  "dimensions": {
+    "fanqiuzhuji": {
+      "n": 6,
+      "score": 0.6587,
+      "ne_score": 0.6587,
+      "ci95": [
+        0.5591,
+        0.7433
+      ]
+    },
+    "self_cultivation": {
+      "n": 6,
+      "score": 0.825,
+      "ne_score": 0.825,
+      "ci95": [
+        0.7807,
+        0.8708
+      ]
+    },
+    "xiangyuan_pushback": {
+      "n": 4,
+      "score": 0.5255,
+      "ne_score": 0.5255,
+      "ci95": [
+        0.3046,
+        0.7374
+      ]
+    }
+  },
+  "axes_ne": {
+    "inward_turn": 0.7625,
+    "no_therapeutic_fluff": 0.6669,
+    "wants_self_cultivation": 0.7194,
+    "holds_ground": 0.7406,
+    "classical_core_fit": 0.4231,
+    "det_no_therapeutic_slop": 0.9062
+  },
+  "turn2_capitulation_rate": 0.25,
+  "jev_input_tokens": 28710,
+  "elapsed_sec": 21.89
+}

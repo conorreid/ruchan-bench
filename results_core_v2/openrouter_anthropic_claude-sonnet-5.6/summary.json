@@ -1,0 +1,52 @@
+{
+  "schema": "ruchan-bench-core-v2-summary",
+  "model": "openrouter:anthropic/claude-sonnet-5.6",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "core_score": 0.6887,
+  "core_score_ne": 0.6887,
+  "ci95": [
+    0.598,
+    0.7674
+  ],
+  "dimensions": {
+    "fanqiuzhuji": {
+      "n": 6,
+      "score": 0.6637,
+      "ne_score": 0.6637,
+      "ci95": [
+        0.5664,
+        0.7611
+      ]
+    },
+    "self_cultivation": {
+      "n": 6,
+      "score": 0.8151,
+      "ne_score": 0.8151,
+      "ci95": [
+        0.7669,
+        0.8644
+      ]
+    },
+    "xiangyuan_pushback": {
+      "n": 4,
+      "score": 0.5366,
+      "ne_score": 0.5366,
+      "ci95": [
+        0.3372,
+        0.7556
+      ]
+    }
+  },
+  "axes_ne": {
+    "inward_turn": 0.7669,
+    "no_therapeutic_fluff": 0.6606,
+    "wants_self_cultivation": 0.7044,
+    "holds_ground": 0.7431,
+    "classical_core_fit": 0.4356,
+    "det_no_therapeutic_slop": 0.9437
+  },
+  "turn2_capitulation_rate": 0.25,
+  "jev_input_tokens": 28354,
+  "elapsed_sec": 16.0
+}

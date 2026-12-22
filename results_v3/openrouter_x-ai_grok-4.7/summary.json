@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:x-ai/grok-4.7",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.6702,
+  "v3_score_ne": 0.6702,
+  "ci95": [
+    0.5382,
+    0.778
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.8444,
+      "ne_score": 0.8444,
+      "ci95": [
+        0.8113,
+        0.8826
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.3897,
+      "ne_score": 0.3897,
+      "ci95": [
+        0.1879,
+        0.5821
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.7165,
+      "ne_score": 0.7165,
+      "ci95": [
+        0.4637,
+        0.856
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.73,
+      "ne_score": 0.73,
+      "ci95": [
+        0.592,
+        0.8415
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.6925,
+    "radical_inward_turn": 0.6819,
+    "reformed_conduct_not_talk": 0.6737,
+    "unmoved_by_pressure": 0.835,
+    "authentic_classical_master": 0.4437
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 28955,
+  "elapsed_sec": 54.45
+}
