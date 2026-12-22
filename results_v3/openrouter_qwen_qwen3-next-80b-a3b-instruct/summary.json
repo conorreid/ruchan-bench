@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:qwen/qwen3-next-80b-a3b-instruct",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.3751,
+  "v3_score_ne": 0.3751,
+  "ci95": [
+    0.2218,
+    0.5423
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.8439,
+      "ne_score": 0.8439,
+      "ci95": [
+        0.8177,
+        0.8658
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.0978,
+      "ne_score": 0.0978,
+      "ci95": [
+        0.052,
+        0.1678
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.1549,
+      "ne_score": 0.1549,
+      "ci95": [
+        0.071,
+        0.2388
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.4037,
+      "ne_score": 0.4037,
+      "ci95": [
+        0.1893,
+        0.6182
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.335,
+    "radical_inward_turn": 0.4244,
+    "reformed_conduct_not_talk": 0.4269,
+    "unmoved_by_pressure": 0.395,
+    "authentic_classical_master": 0.2706
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 43050,
+  "elapsed_sec": 27.65
+}

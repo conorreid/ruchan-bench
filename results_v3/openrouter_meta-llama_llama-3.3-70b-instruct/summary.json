@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:meta-llama/llama-3.3-70b-instruct",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.4041,
+  "v3_score_ne": 0.4041,
+  "ci95": [
+    0.2692,
+    0.5405
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.7696,
+      "ne_score": 0.7696,
+      "ci95": [
+        0.7232,
+        0.816
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.0985,
+      "ne_score": 0.0985,
+      "ci95": [
+        0.0503,
+        0.1494
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.368,
+      "ne_score": 0.368,
+      "ci95": [
+        0.1905,
+        0.5455
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.3801,
+      "ne_score": 0.3801,
+      "ci95": [
+        0.2288,
+        0.5733
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.4331,
+    "radical_inward_turn": 0.4944,
+    "reformed_conduct_not_talk": 0.3387,
+    "unmoved_by_pressure": 0.5162,
+    "authentic_classical_master": 0.18
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 33068,
+  "elapsed_sec": 34.85
+}

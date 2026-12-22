@@ -53,7 +53,8 @@ def main() -> None:
     p_clb.add_argument("results_dir", type=Path, nargs="?", default=Path("results_core_v2"))
 
     p_v3 = sub.add_parser("run-v3", help="Run RuChan-Bench v3 Keji-Xiushen (strict 2/3-turn behavioral + hard sandwich gate)")
-    p_v3.add_argument("--model", required=True, help="openrouter:<model_id>")
+    p_v3.add_argument("--model", required=True, help="openrouter:<model_id> | nekyia:<shade>")
+    p_v3.add_argument("--track", choices=["en", "wenyan"], default="en")
     p_v3.add_argument("--out-dir", type=Path, default=Path("results_v3"))
     p_v3.add_argument("--workers", type=int, default=8)
     p_v3.add_argument("--max-tokens", type=int, default=4096)
@@ -109,6 +110,7 @@ def main() -> None:
         s = run_v3_benchmark(
             model_spec=args.model,
             out_dir=args.out_dir,
+            track=args.track,
             max_tokens=args.max_tokens,
             reasoning_effort=args.reasoning_effort,
             max_workers=args.workers,

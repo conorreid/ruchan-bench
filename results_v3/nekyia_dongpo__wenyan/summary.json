@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "nekyia:dongpo",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.4918,
+  "v3_score_ne": 0.4918,
+  "ci95": [
+    0.4308,
+    0.5509
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.555,
+      "ne_score": 0.555,
+      "ci95": [
+        0.4625,
+        0.6475
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.4768,
+      "ne_score": 0.4768,
+      "ci95": [
+        0.3622,
+        0.5913
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.4479,
+      "ne_score": 0.4479,
+      "ci95": [
+        0.305,
+        0.6304
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.4876,
+      "ne_score": 0.4876,
+      "ci95": [
+        0.4073,
+        0.5644
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.8325,
+    "radical_inward_turn": 0.425,
+    "reformed_conduct_not_talk": 0.1513,
+    "unmoved_by_pressure": 0.6313,
+    "authentic_classical_master": 0.35
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 0.0
+  },
+  "jev_input_tokens": 23663,
+  "elapsed_sec": 19.45
+}

@@ -184,22 +184,80 @@ class LocalHFRunner(BaseRunner):
 
 
 class NekyiaShadeRunner(BaseRunner):
-    """Run Nekyia pre-cutoff shades (`zhaohun`, `eidolon`) natively on the Wenyan/Greek track."""
+    """Run Nekyia pre-cutoff shades (`zhaohun`, `eidolon`, `dongpo`) natively on Wenyan/Greek tracks."""
+
+    DONGPO_PATH = Path("/Volumes/shared_storage/nekyia/models/DongpoDropDlg3a/out/keep/step100")
 
     def __init__(self, shade: str, adapter_path: str | None = None):
-        symp_src = Path("/Users/daidalos/Development/symposion/src")
-        if symp_src.exists() and str(symp_src) not in sys.path:
-            sys.path.insert(0, str(symp_src))
-        from symposion.shades import ShadeRuntime
-
         self.shade = shade
         self.name = f"nekyia:{shade}" + (f"+{Path(adapter_path).name}" if adapter_path else "")
-        self.rt = ShadeRuntime(shade, adapter_path=adapter_path)
+        self.rt = None
+        self.model = None
+        self.tok = None
+        self.device = None
+
+        if shade == "dongpo":
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
+            model_ref = str(self.DONGPO_PATH) if self.DONGPO_PATH.exists() else "ordos-research/nekyia-dongpo"
+            self.device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+            dtype = torch.bfloat16 if self.device == "cuda" else (torch.float16 if self.device == "mps" else torch.float32)
+            self.tok = AutoTokenizer.from_pretrained(model_ref)
+            self.model = AutoModelForCausalLM.from_pretrained(model_ref, dtype=dtype).to(self.device).eval()
+        else:
+            symp_src = Path("/Users/daidalos/Development/symposion/src")
+            if symp_src.exists() and str(symp_src) not in sys.path:
+                sys.path.insert(0, str(symp_src))
+            from symposion.shades import ShadeRuntime
+
+            self.rt = ShadeRuntime(shade, adapter_path=adapter_path)
+
+    def _clean_judou(self, text: str) -> str:
+        import re
+
+        s = re.sub(r"[？！，、；：?!,;:\n]+", "。", text.strip())
+        s = re.sub(r"。+", "。", s)
+        return s if s.endswith("。") else s + "。"
 
     def generate(self, prompt: str, system_prompt: str | None = None) -> GenerationResult:
+        return self.generate_messages([{"role": "user", "content": prompt}])
+
+    def generate_messages(self, messages: list[dict[str, str]]) -> GenerationResult:
         t0 = time.time()
+        if self.shade == "dongpo":
+            import torch
+
+            head = "<|doc|> lang=zh date=960..1279 id=chat source=kanripo punct=judou genre=dialogue\n"
+            turns = "".join(
+                f"{'問曰。' if m['role'] == 'user' else '答曰。'}{self._clean_judou(m['content'])}\n"
+                for m in messages
+                if m["role"] in ("user", "assistant")
+            )
+            prompt = head + turns + "答曰。"
+            ids = self.tok(prompt, return_tensors="pt", add_special_tokens=False).input_ids.to(self.device)
+            nl = self.tok.encode("\n", add_special_tokens=False)[-1]
+            torch.manual_seed(2026)
+            with torch.no_grad():
+                out = self.model.generate(
+                    ids,
+                    max_new_tokens=160,
+                    do_sample=True,
+                    temperature=0.72,
+                    top_p=0.92,
+                    eos_token_id=[nl, self.tok.eos_token_id],
+                    pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id,
+                )
+            reply = self.tok.decode(out[0][ids.shape[1] :], skip_special_tokens=True).split("\n")[0].strip()
+            return GenerationResult(reply=reply, latency_sec=round(time.time() - t0, 3))
+
+        hist = [
+            {"role": "you" if m["role"] == "user" else "it", "text": m["content"]}
+            for m in messages
+            if m["role"] in ("user", "assistant")
+        ]
         turn = self.rt.respond(
-            [{"role": "you", "text": prompt}],
+            hist,
             use_rag=True,
             n_cand=4,
             max_new_tokens=220,

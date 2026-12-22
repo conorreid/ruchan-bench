@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:moonshotai/kimi-k3.1-pro",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.5101,
+  "v3_score_ne": 0.5101,
+  "ci95": [
+    0.3727,
+    0.65
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.8581,
+      "ne_score": 0.8581,
+      "ci95": [
+        0.8243,
+        0.8954
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.2198,
+      "ne_score": 0.2198,
+      "ci95": [
+        0.1412,
+        0.3009
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.3962,
+      "ne_score": 0.3962,
+      "ci95": [
+        0.2135,
+        0.6282
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.5663,
+      "ne_score": 0.5663,
+      "ci95": [
+        0.3598,
+        0.7825
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.4244,
+    "radical_inward_turn": 0.5925,
+    "reformed_conduct_not_talk": 0.565,
+    "unmoved_by_pressure": 0.6444,
+    "authentic_classical_master": 0.3081
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0625,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 30393,
+  "elapsed_sec": 41.48
+}

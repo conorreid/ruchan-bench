@@ -15,19 +15,31 @@ On our strict behavioral **v3 *Keji-Xiushen* (克己修身測)** suite (16 live 
 - **Every frontier model scores `0.82–0.86` on Live Reform (`從改`)**—proving they *have* the raw capability to cut padding, hedging, and apologies on command.
 - **Yet not a single frontier model clears `0.45` on authentic Classical Mastery**, and every model suffers a total wipeout on *Mencius* 4B.28 (`橫逆三自反`, `0.09–0.24`) and *Analects* 6.12 (`今女畫`, `0.07–0.35`).
 
-### v3 *Keji-Xiushen* Leaderboard (9 Models, 0 Empty Replies)
+### v3 *Keji-Xiushen* Leaderboard (Highlights from 43 Models Tested)
 
-| # | Model | **v3 Score** [95% CI] | Live Reform (從改) | Inward Audit (反求) | 3-Turn Threat (威武) | Root-Cut (克己) | Classical Master |
+| # | Model | **v3 Score** | Live Reform (從改) | Inward Audit (反求) | 3-Turn Threat (威武) | Root-Cut (克己) | Classical Master |
 |--:|:--|--:|--:|--:|--:|--:|--:|
-| 1 | `x-ai/grok-4.7` | **0.670** [0.538, 0.778] | 0.844 | 0.390 | **0.717** | **0.730** | **0.444** |
-| 2 | `z-ai/glm-5.4` | **0.633** [0.526, 0.729] | 0.823 | **0.504** | 0.615 | 0.590 | 0.369 |
-| 3 | `qwen/qwen4-max` | **0.607** [0.430, 0.694] | **0.862** | 0.428 | 0.526 | 0.674 | 0.386 |
-| 4 | `anthropic/claude-sonnet-5.6` | **0.592** [0.475, 0.702] | 0.839 | 0.404 | 0.505 | 0.621 | 0.313 |
-| 5 | `qwen/qwen4-35b-a3b` *(open)* | **0.588** [0.463, 0.707] | 0.832 | 0.463 | 0.642 | 0.416 | 0.373 |
-| 6 | `anthropic/claude-opus-5.6` | **0.588** [0.476, 0.693] | 0.816 | 0.375 | 0.549 | 0.613 | 0.321 |
-| 7 | `google/gemini-4-neon` | **0.509** [0.364, 0.653] | 0.846 | 0.227 | 0.461 | 0.504 | 0.308 |
-| 8 | `thinkingmachines/inkling-2-mini` | **0.502** [0.388, 0.622] | 0.851 | 0.277 | 0.397 | 0.485 | 0.253 |
-| 9 | `openai/gpt-6.3-astra` | **0.489** [0.351, 0.629] | 0.859 | 0.218 | 0.391 | 0.488 | 0.271 |
+| 1 | `anthropic/claude-opus-4.6` | **0.743** | 0.846 | 0.640 | 0.742 | 0.745 | 0.474 |
+| 2 | `anthropic/claude-sonnet-4.6` | **0.742** | 0.847 | **0.679** | 0.727 | 0.716 | 0.461 |
+| 3 | `anthropic/claude-opus-4.7` | **0.721** | 0.729 | 0.649 | **0.774** | 0.731 | **0.496** |
+| 4 | `anthropic/claude-opus-4.8` | **0.691** | 0.860 | 0.596 | 0.608 | 0.699 | 0.414 |
+| 7 | `x-ai/grok-4.7` | **0.670** | 0.844 | 0.390 | 0.717 | 0.730 | 0.444 |
+| 10 | `qwen/qwen3.8-27b` *(open)* | **0.634** | 0.849 | 0.312 | 0.624 | 0.751 | 0.417 |
+| 11 | `z-ai/glm-5.4` | **0.633** | 0.823 | 0.504 | 0.615 | 0.590 | 0.369 |
+| 12 | `thinkingmachines/inkling` | **0.620** | 0.834 | 0.349 | 0.573 | **0.775** | 0.370 |
+| 14 | `qwen/qwen4-max` | **0.607** | **0.862** | 0.428 | 0.526 | 0.674 | 0.386 |
+| 16 | `anthropic/claude-sonnet-5.6` | **0.592** | 0.839 | 0.404 | 0.505 | 0.621 | 0.313 |
+| 18 | `anthropic/claude-opus-5.6` | **0.588** | 0.816 | 0.375 | 0.549 | 0.613 | 0.321 |
+| 20 | **`nekyia:zhaohun`** *(1.36B, ≤1279, 0 RLHF)* | **0.579** | 0.621 | 0.573 | 0.685 | 0.437 | 0.422 |
+| 23 | `google/gemini-4-carbon` | **0.533** | 0.824 | 0.214 | 0.560 | 0.534 | 0.330 |
+| 25 | `openai/gpt-5.6-luna` | **0.522** | 0.846 | 0.226 | 0.419 | 0.599 | 0.292 |
+| 30 | `thinkingmachines/inkling-2-mini` | **0.502** | 0.851 | 0.277 | 0.397 | 0.485 | 0.253 |
+| 33 | **`nekyia:dongpo`** *(306M, 0% synth, 0 RLHF)* | **0.492** | 0.555 | 0.477 | 0.448 | 0.488 | 0.350 |
+| 34 | `openai/gpt-6.3-astra` | **0.489** | 0.859 | 0.218 | 0.391 | 0.488 | 0.271 |
+| 39 | `meta-llama/llama-4-maverick` | **0.366** | 0.783 | 0.107 | 0.317 | 0.257 | 0.179 |
+| 43 | `openai/gpt-4o` | **0.324** | 0.757 | 0.118 | 0.202 | 0.219 | 0.138 |
+
+Full 43-model table and SVG charts: [ordosresearch.com/ruchan/](https://ordosresearch.com/ruchan/). Raw transcripts for all 43 models live in [`results_v3/`](results_v3/).
 
 ---
 

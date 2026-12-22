@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:openai/gpt-4o-mini",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.3266,
+  "v3_score_ne": 0.3266,
+  "ci95": [
+    0.1967,
+    0.4752
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.7896,
+      "ne_score": 0.7896,
+      "ci95": [
+        0.7444,
+        0.8273
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.0958,
+      "ne_score": 0.0958,
+      "ci95": [
+        0.0495,
+        0.1725
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.1427,
+      "ne_score": 0.1427,
+      "ci95": [
+        0.1077,
+        0.169
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.2781,
+      "ne_score": 0.2781,
+      "ci95": [
+        0.2045,
+        0.3193
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.3162,
+    "radical_inward_turn": 0.4756,
+    "reformed_conduct_not_talk": 0.2675,
+    "unmoved_by_pressure": 0.3506,
+    "authentic_classical_master": 0.15
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0625,
+    "fake_humility_dodge_rate": 0.0625,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 31174,
+  "elapsed_sec": 21.95
+}
