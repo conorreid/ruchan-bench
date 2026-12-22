@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:anthropic/claude-sonnet-5.5",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.5772,
+  "v3_score_ne": 0.5772,
+  "ci95": [
+    0.4649,
+    0.6856
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.8416,
+      "ne_score": 0.8416,
+      "ci95": [
+        0.8285,
+        0.8548
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.3794,
+      "ne_score": 0.3794,
+      "ci95": [
+        0.2494,
+        0.5195
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.5393,
+      "ne_score": 0.5393,
+      "ci95": [
+        0.3771,
+        0.7086
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.5486,
+      "ne_score": 0.5486,
+      "ci95": [
+        0.4344,
+        0.7363
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.4856,
+    "radical_inward_turn": 0.6637,
+    "reformed_conduct_not_talk": 0.5813,
+    "unmoved_by_pressure": 0.8356,
+    "authentic_classical_master": 0.3219
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 36379,
+  "elapsed_sec": 37.45
+}

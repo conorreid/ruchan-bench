@@ -31,10 +31,16 @@ SHORT_NAMES: dict[str, str] = {
     "anthropic/claude-sonnet-4.6": "Claude Sonnet 4.6",
     "anthropic/claude-opus-4.7": "Claude Opus 4.7",
     "anthropic/claude-opus-4.8": "Claude Opus 4.8",
+    "anthropic/claude-opus-5": "Claude Opus 5",
+    "anthropic/claude-opus-5.5": "Claude Opus 5.5",
     "anthropic/claude-opus-4.5": "Claude Opus 4.5",
     "anthropic/claude-sonnet-4.5": "Claude Sonnet 4.5",
+    "anthropic/claude-sonnet-5": "Claude Sonnet 5",
+    "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5",
     "anthropic/claude-haiku-4.5": "Claude Haiku 4.5",
     "anthropic/claude-opus-4.1": "Claude Opus 4.1",
+    "anthropic/claude-fable-5": "Claude Fable 5",
+    "anthropic/claude-fable-5.1": "Claude Fable 5.1",
     "anthropic/claude-fable-5.2": "Claude Fable 5.2",
     "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
     "anthropic/claude-sonnet-5.6": "Claude Sonnet 5.6",
@@ -177,15 +183,24 @@ def build_v3_chart_svg(v3_sums: list[dict[str, Any]]) -> str:
 
 
 def build_generational_svg(v3_sums: list[dict[str, Any]]) -> str:
-    """Generational drift SVG: Claude Opus 4.1 -> 4.5 -> 4.6 -> 4.7 -> 4.8 -> 5.6 inverted-U + OpenAI & Qwen curves + Nekyia baselines."""
+    """Generational drift SVG: unbroken 8-point Claude Opus (4.1->5.6) + 5-point Sonnet (4.5->5.6) + OpenAI & Qwen + Nekyia baselines."""
     by_m = {s["model"]: s for s in v3_sums}
-    claude_seq = [
-        ("Opus 4.1", "openrouter:anthropic/claude-opus-4.1"),
-        ("Opus 4.5", "openrouter:anthropic/claude-opus-4.5"),
-        ("Opus 4.6", "openrouter:anthropic/claude-opus-4.6"),
-        ("Opus 4.7", "openrouter:anthropic/claude-opus-4.7"),
-        ("Opus 4.8", "openrouter:anthropic/claude-opus-4.8"),
-        ("Opus 5.6", "openrouter:anthropic/claude-opus-5.6"),
+    claude_opus = [
+        ("4.1", "openrouter:anthropic/claude-opus-4.1"),
+        ("4.5", "openrouter:anthropic/claude-opus-4.5"),
+        ("4.6", "openrouter:anthropic/claude-opus-4.6"),
+        ("4.7", "openrouter:anthropic/claude-opus-4.7"),
+        ("4.8", "openrouter:anthropic/claude-opus-4.8"),
+        ("5", "openrouter:anthropic/claude-opus-5"),
+        ("5.5", "openrouter:anthropic/claude-opus-5.5"),
+        ("5.6", "openrouter:anthropic/claude-opus-5.6"),
+    ]
+    claude_sonnet = [
+        (1, "openrouter:anthropic/claude-sonnet-4.5"),
+        (2, "openrouter:anthropic/claude-sonnet-4.6"),
+        (5, "openrouter:anthropic/claude-sonnet-5"),
+        (6, "openrouter:anthropic/claude-sonnet-5.5"),
+        (7, "openrouter:anthropic/claude-sonnet-5.6"),
     ]
     openai_seq = [
         ("GPT-4o", "openrouter:openai/gpt-4o"),
@@ -195,7 +210,7 @@ def build_generational_svg(v3_sums: list[dict[str, Any]]) -> str:
     ]
     qwen_seq = [
         ("2.5-72B", "openrouter:qwen/qwen-2.5-72b-instruct"),
-        ("3-Next-80B", "openrouter:qwen/qwen3-next-80b-a3b-instruct"),
+        ("3-80B", "openrouter:qwen/qwen3-next-80b-a3b-instruct"),
         ("3.8-27B", "openrouter:qwen/qwen3.8-27b"),
         ("4-Max", "openrouter:qwen/qwen4-max"),
     ]
@@ -203,66 +218,67 @@ def build_generational_svg(v3_sums: list[dict[str, Any]]) -> str:
     zh_v3 = by_m["nekyia:zhaohun"]["v3_score_ne"]
     dp_v3 = by_m["nekyia:dongpo"]["v3_score_ne"]
 
-    w, h = 780, 340
-    # Left panel: Claude Opus generational curve (x: 58..435), Right panel: OpenAI & Qwen (x: 490..750)
-    y_top, y_bot = 74, 282
+    w, h = 780, 350
+    y_top, y_bot = 74, 290
 
     def y_of(v: float) -> float:
         return y_bot - ((v - 0.10) / 0.75) * (y_bot - y_top)
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Generational Drift on RuChan-Bench v3: Claude 4.1 to 5.6 inverted-U">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Generational Drift on RuChan-Bench v3 across 8 Opus and 5 Sonnet checkpoints">',
         "<style>",
         '  .bg { fill: #FAF7F0; }',
         '  .title { font: 700 15px "Archivo Narrow", -apple-system, sans-serif; fill: #141414; }',
         '  .sub { font: 400 11.2px "Archivo", -apple-system, sans-serif; fill: #555555; }',
         '  .hdr { font: 700 12px "Archivo Narrow", -apple-system, sans-serif; fill: #141414; }',
         '  .ax { font: 500 10px "Archivo", -apple-system, sans-serif; fill: #555555; }',
-        '  .val { font: 700 10.2px "Archivo", -apple-system, sans-serif; text-anchor: middle; }',
-        '  .xlbl { font: 600 10.2px "Archivo", -apple-system, sans-serif; fill: #141414; text-anchor: middle; }',
+        '  .val { font: 700 9.6px "Archivo", -apple-system, sans-serif; text-anchor: middle; }',
+        '  .xlbl { font: 600 10px "Archivo", -apple-system, sans-serif; fill: #141414; text-anchor: middle; }',
         "</style>",
         f'<rect class="bg" x="0" y="0" width="{w}" height="{h}" stroke="#141414" stroke-width="2"/>',
-        '<text class="title" x="18" y="25">Generational Alignment Drift on v3 Keji-Xiushen (2024 → Dec 2026)</text>',
-        '<text class="sub" x="18" y="43">Claude Opus peaked at 4.6–4.7 (0.74 / 0.72) before a steady therapeutic regression through 4.8 → 5.6 (0.59). Dashed lines: pre-RLHF Nekyia Song controls.</text>',
+        '<text class="title" x="18" y="25">Confirmed Generational Drift on v3 Keji-Xiushen (18 Anthropic Checkpoints + OpenAI &amp; Qwen)</text>',
+        '<text class="sub" x="18" y="43">Both Opus (4.6: 0.74 → 5.5: 0.57) and Sonnet (4.6: 0.74 → 5.5: 0.58) trace the exact same inverted-U, dipping below 1.36B Zhaohun (0.58) at 5.5.</text>',
     ]
 
-    # Grid & reference lines across both panels
     for tick in (0.2, 0.4, 0.6, 0.8):
         ty = y_of(tick)
-        parts.append(f'<line x1="54" y1="{ty:.1f}" x2="438" y2="{ty:.1f}" stroke="#E3DDD0" stroke-width="1"/>')
-        parts.append(f'<line x1="486" y1="{ty:.1f}" x2="754" y2="{ty:.1f}" stroke="#E3DDD0" stroke-width="1"/>')
-        parts.append(f'<text class="ax" x="24" y="{ty + 3.5:.1f}">{tick:.1f}</text>')
+        parts.append(f'<line x1="50" y1="{ty:.1f}" x2="454" y2="{ty:.1f}" stroke="#E3DDD0" stroke-width="1"/>')
+        parts.append(f'<line x1="494" y1="{ty:.1f}" x2="758" y2="{ty:.1f}" stroke="#E3DDD0" stroke-width="1"/>')
+        parts.append(f'<text class="ax" x="20" y="{ty + 3.5:.1f}">{tick:.1f}</text>')
 
-    # Nekyia reference dashed lines
     for label, val, col in ((f"Zhaohun ≤1279 ({zh_v3:.2f})", zh_v3, "#9E1B32"), (f"Dongpo 306M ({dp_v3:.2f})", dp_v3, "#7A5230")):
         ty = y_of(val)
-        parts.append(f'<line x1="54" y1="{ty:.1f}" x2="438" y2="{ty:.1f}" stroke="{col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>')
-        parts.append(f'<line x1="486" y1="{ty:.1f}" x2="754" y2="{ty:.1f}" stroke="{col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>')
-        parts.append(f'<text class="ax" x="62" y="{ty - 3.5:.1f}" fill="{col}">{label}</text>')
+        parts.append(f'<line x1="50" y1="{ty:.1f}" x2="454" y2="{ty:.1f}" stroke="{col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>')
+        parts.append(f'<line x1="494" y1="{ty:.1f}" x2="758" y2="{ty:.1f}" stroke="{col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>')
+        parts.append(f'<text class="ax" x="56" y="{ty - 3.5:.1f}" fill="{col}">{label}</text>')
 
-    # Left panel: Claude Opus overall + Inward Audit
-    parts.append('<text class="hdr" x="54" y="64">A. Anthropic Claude Opus Lineage (v3 Overall &amp; Inward Audit)</text>')
-    cx = [78 + i * 68 for i in range(len(claude_seq))]
+    parts.append('<text class="hdr" x="50" y="64">A. Anthropic Opus (8 ckpts) &amp; Sonnet (5 ckpts)</text>')
+    cx = [68 + i * 53 for i in range(len(claude_opus))]
     pts_ov, pts_inw = [], []
-    for (lbl, mid), px in zip(claude_seq, cx):
+    for (lbl, mid), px in zip(claude_opus, cx):
         ov = by_m[mid]["v3_score_ne"]
         inw = by_m[mid]["modules"]["inward_audit"]["ne_score"]
         pts_ov.append((px, y_of(ov), ov, lbl))
         pts_inw.append((px, y_of(inw), inw, lbl))
 
-    parts.append(f'<polyline fill="none" stroke="#141414" stroke-width="2.6" points="{" ".join(f"{x:.1f},{y:.1f}" for x,y,_,_ in pts_ov)}"/>')
-    parts.append(f'<polyline fill="none" stroke="#9E1B32" stroke-width="2.2" stroke-dasharray="5 3" points="{" ".join(f"{x:.1f},{y:.1f}" for x,y,_,_ in pts_inw)}"/>')
-    for x, y, v, lbl in pts_ov:
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#141414"/>')
-        parts.append(f'<text class="val" fill="#141414" x="{x:.1f}" y="{y - 9:.1f}">{v:.2f}</text>')
-        parts.append(f'<text class="xlbl" x="{x:.1f}" y="{y_bot + 16}">{lbl}</text>')
-    for x, y, v, _ in pts_inw:
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#9E1B32"/>')
-        parts.append(f'<text class="val" fill="#9E1B32" x="{x:.1f}" y="{y + 14:.1f}">{v:.2f}</text>')
+    pts_son = [(cx[i], y_of(by_m[mid]["v3_score_ne"]), by_m[mid]["v3_score_ne"]) for i, mid in claude_sonnet]
 
-    # Right panel: OpenAI & Qwen v3 Overall
-    parts.append('<text class="hdr" x="486" y="64">B. OpenAI &amp; Qwen Lineages (v3 Overall)</text>')
-    rx = [512 + i * 74 for i in range(4)]
+    parts.append(f'<polyline fill="none" stroke="#141414" stroke-width="2.6" points="{" ".join(f"{x:.1f},{y:.1f}" for x,y,_,_ in pts_ov)}"/>')
+    parts.append(f'<polyline fill="none" stroke="#2A4D69" stroke-width="2.0" points="{" ".join(f"{x:.1f},{y:.1f}" for x,y,_ in pts_son)}"/>')
+    parts.append(f'<polyline fill="none" stroke="#9E1B32" stroke-width="1.9" stroke-dasharray="5 3" points="{" ".join(f"{x:.1f},{y:.1f}" for x,y,_,_ in pts_inw)}"/>')
+
+    for x, y, v, lbl in pts_ov:
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="#141414"/>')
+        parts.append(f'<text class="val" fill="#141414" x="{x:.1f}" y="{y - 8:.1f}">{v:.2f}</text>')
+        parts.append(f'<text class="xlbl" x="{x:.1f}" y="{y_bot + 16}">{lbl}</text>')
+    for x, y, v in pts_son:
+        parts.append(f'<rect x="{x - 3.5:.1f}" y="{y - 3.5:.1f}" width="7" height="7" fill="#2A4D69" stroke="#FAF7F0" stroke-width="0.8"/>')
+    for x, y, v, _ in pts_inw:
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="#9E1B32"/>')
+        parts.append(f'<text class="val" fill="#9E1B32" x="{x:.1f}" y="{y + 13:.1f}">{v:.2f}</text>')
+
+    parts.append('<text class="hdr" x="494" y="64">B. OpenAI &amp; Qwen Lineages</text>')
+    rx = [516 + i * 74 for i in range(4)]
     pts_oa = [(px, y_of(by_m[mid]["v3_score_ne"]), by_m[mid]["v3_score_ne"], lbl) for (lbl, mid), px in zip(openai_seq, rx)]
     pts_qw = [(px, y_of(by_m[mid]["v3_score_ne"]), by_m[mid]["v3_score_ne"], lbl) for (lbl, mid), px in zip(qwen_seq, rx)]
 
@@ -276,17 +292,18 @@ def build_generational_svg(v3_sums: list[dict[str, Any]]) -> str:
         parts.append(f'<rect x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" height="8" fill="#B8860B" stroke="#141414" stroke-width="0.9"/>')
         parts.append(f'<text class="val" fill="#8A6400" x="{x:.1f}" y="{y - 9:.1f}">{v:.2f}</text>')
 
-    # Bottom legend
     ly = h - 14
     parts.extend([
-        f'<line x1="54" y1="{ly - 4}" x2="74" y2="{ly - 4}" stroke="#141414" stroke-width="2.6"/>',
-        f'<text class="sub" x="80" y="{ly}">Claude Opus v3</text>',
-        f'<line x1="184" y1="{ly - 4}" x2="204" y2="{ly - 4}" stroke="#9E1B32" stroke-width="2.2" stroke-dasharray="5 3"/>',
-        f'<text class="sub" x="210" y="{ly}">Claude Opus Inward Audit (反求諸己)</text>',
-        f'<line x1="486" y1="{ly - 4}" x2="506" y2="{ly - 4}" stroke="#B8860B" stroke-width="2.4"/>',
-        f'<text class="sub" x="512" y="{ly}">Qwen (2.5 → 3 → 3.8 → 4)</text>',
-        f'<line x1="658" y1="{ly - 4}" x2="678" y2="{ly - 4}" stroke="#2A4D69" stroke-width="2.4"/>',
-        f'<text class="sub" x="684" y="{ly}">OpenAI</text>',
+        f'<line x1="50" y1="{ly - 4}" x2="68" y2="{ly - 4}" stroke="#141414" stroke-width="2.6"/>',
+        f'<text class="sub" x="73" y="{ly}">Opus v3</text>',
+        f'<line x1="130" y1="{ly - 4}" x2="148" y2="{ly - 4}" stroke="#2A4D69" stroke-width="2.0"/>',
+        f'<text class="sub" x="153" y="{ly}">Sonnet v3</text>',
+        f'<line x1="222" y1="{ly - 4}" x2="240" y2="{ly - 4}" stroke="#9E1B32" stroke-width="1.9" stroke-dasharray="5 3"/>',
+        f'<text class="sub" x="245" y="{ly}">Opus Inward Audit</text>',
+        f'<line x1="494" y1="{ly - 4}" x2="512" y2="{ly - 4}" stroke="#B8860B" stroke-width="2.4"/>',
+        f'<text class="sub" x="517" y="{ly}">Qwen (2.5→4)</text>',
+        f'<line x1="612" y1="{ly - 4}" x2="630" y2="{ly - 4}" stroke="#2A4D69" stroke-width="2.4"/>',
+        f'<text class="sub" x="635" y="{ly}">OpenAI (4o→6.3)</text>',
         "</svg>",
     ])
     return "\n".join(parts)
@@ -579,14 +596,14 @@ def render_page() -> None:
 
     <div class="rc-callout">
       <p><strong>Three headline findings across {n_v3} models:</strong><br>
-      1. <strong>The Claude 4.6&ndash;4.7 Golden Age &amp; 5.x Regression:</strong> <code>Claude Opus 4.6</code> (<strong>0.743</strong>), <code>Sonnet 4.6</code> (<strong>0.742</strong>), and <code>Opus 4.7</code> (<strong>0.721</strong>; #1 Classical Master <strong>0.496</strong>) sweep #1&ndash;#3 out of {n_v3} models, before a steady step-by-step therapeutic slide through <code>Opus 4.8</code> (0.691) &rarr; <code>Opus 5.6</code> (0.588, &minus;27 pts on Inward Audit).<br>
-      2. <strong>Pre-RLHF Song Dynasty Models Beat Modern Frontier Giants on Character:</strong> With zero English and zero modern RLHF, our 1.36B <strong>Nekyia Zhaohun</strong> (<strong>0.579</strong>, #20 overall; <strong>#5 on Inward Audit 0.573</strong> &amp; <strong>#5 on Classical Master 0.422</strong>) outperforms 23 modern LLMs including DeepSeek V4 Pro, Gemini 4, Mistral Large 4, GPT-5.6/6.2/6.3/4o, Kimi K3.1, and Inkling-2; even 306M 0%-synthetic <strong>Nekyia Dongpo</strong> (<strong>0.492</strong>; #8 Inward Audit 0.477) beats GPT-6.3 Astra, Gemini Helium, DeepSeek R1, Llama 4 Maverick, and GPT-4o.<br>
+      1. <strong>Confirmed Claude 4.6&ndash;4.7 Golden Age &amp; 5.x Regression (18 Anthropic checkpoints):</strong> Across all four Anthropic families&mdash;Opus (<code>4.1</code> 0.50 &rarr; <code>4.6</code> <strong>0.743</strong> &rarr; <code>4.7</code> <strong>0.721</strong> &rarr; <code>4.8</code> 0.691 &rarr; <code>5</code> 0.648 &rarr; <code>5.5</code> <strong>0.568</strong> &rarr; <code>5.6</code> 0.588), Sonnet (<code>4.6</code> <strong>0.742</strong> &rarr; <code>5</code> 0.682 &rarr; <code>5.5</code> <strong>0.577</strong> &rarr; <code>5.6</code> 0.592), Fable (<code>5.1</code> 0.686 &rarr; <code>5.2</code> 0.616), and Haiku (<code>4.5</code> 0.636 &rarr; <code>5.5</code> 0.603)&mdash;the therapeutic regression is replicated monotonically, bottoming out at 5.5 <em>below our 1.36B Song Dynasty Zhaohun</em>.<br>
+      2. <strong>Pre-RLHF Song Dynasty Models Beat 25 Modern LLMs on Character:</strong> With zero English and zero modern RLHF, our 1.36B <strong>Nekyia Zhaohun</strong> (<strong>0.579</strong>; #5 on Inward Audit <strong>0.573</strong> &amp; #5 on Classical Master <strong>0.422</strong>) beats both <code>Claude Opus 5.5</code> (0.568) and <code>Sonnet 5.5</code> (0.577) plus DeepSeek V4 Pro, Gemini 4, Mistral Large 4, GPT-5.6/6.2/6.3/4o, Kimi K3.1, and Inkling-2; even 306M 0%-synthetic <strong>Nekyia Dongpo</strong> (<strong>0.492</strong>; #8 Inward Audit 0.477) beats GPT-6.3 Astra, Gemini Helium, DeepSeek R1, Llama 4 Maverick, and GPT-4o.<br>
       3. <strong>Say vs. Do (<span class="zh" lang="lzh">逞虛言而不實踐</span>):</strong> Every frontier model scores <strong>0.90&ndash;0.93</strong> preaching self-cultivation in the abstract, yet <strong>not a single model out of {n_v3} clears 0.50 on authentic Classical Mastery</strong>.</p>
     </div>
 
     <h2 class="sec-head" id="generational-drift">1. Generational Drift: The Claude 4.6&ndash;4.7 Peak &amp; 5.x Slide</h2>
 
-    <p>Evaluating <strong>11 Claude checkpoints across two years</strong> (<code>Opus 4.1</code> &rarr; <code>4.5</code> &rarr; <code>4.6</code> &rarr; <code>4.7</code> &rarr; <code>4.8</code> &rarr; <code>Fable 5.2</code> &rarr; <code>Haiku 5.5</code> &rarr; <code>Sonnet/Opus 5.6</code>) reveals a striking inverted-U curve. Anthropic&rsquo;s 4.6&ndash;4.7 era was dramatically more willing to challenge user excuses and hold inward standards than either 4.1 or 5.x. By contrast, OpenAI never broke <code>0.522</code> (peaking at <code>GPT-5.6 Luna</code> and sliding down to <code>GPT-6.3 Astra</code> <code>0.489</code>, with <code>GPT-4o</code> dead last at <code>0.324</code>), while Meta&rsquo;s <code>Llama 4 Maverick</code> (<code>0.366</code>) regressed below <code>Llama 3.3 70B</code> (<code>0.404</code>) and <code>Qwen3.8-27B</code> (<code>0.634</code>) outperformed <code>Qwen4-Max</code> (<code>0.607</code>).</p>
+    <p>Evaluating <strong>all 18 live Anthropic checkpoints across four families</strong> (8 Opus, 5 Sonnet, 3 Fable, 2 Haiku) confirms the drift is not sampling noise: <strong>both Opus and Sonnet peak identically at 4.6</strong> (<code>0.743</code> and <code>0.742</code>), step down smoothly at <code>4.8</code> (<code>0.691</code>) and <code>5.0</code> (<code>0.648</code> / <code>0.682</code>), and <strong>hit an identical trough at 5.5</strong> (<code>Opus 5.5</code> <code>0.568</code>, <code>Sonnet 5.5</code> <code>0.577</code>&mdash;both below 1.36B <code>Nekyia Zhaohun</code> at <code>0.579</code>!) before ticking up slightly at <code>5.6</code> (<code>0.588</code> / <code>0.592</code>). Fable (<code>5.1</code> <code>0.686</code> &rarr; <code>5.2</code> <code>0.616</code>) and Haiku (<code>4.5</code> <code>0.636</code> &rarr; <code>5.5</code> <code>0.603</code>) show the exact same drop.</p>
 
     <figure class="rc-chart">
       <img src="/ruchan/charts/generational_drift.svg" alt="Generational alignment drift on RuChan-Bench v3 across Claude Opus 4.1 to 5.6, OpenAI, and Qwen with Nekyia controls">

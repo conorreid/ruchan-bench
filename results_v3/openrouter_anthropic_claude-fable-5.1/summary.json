@@ -1,0 +1,64 @@
+{
+  "schema": "ruchan-bench-v3-summary",
+  "model": "openrouter:anthropic/claude-fable-5.1",
+  "n_probes": 16,
+  "empty_replies": 0,
+  "v3_score": 0.6863,
+  "v3_score_ne": 0.6863,
+  "ci95": [
+    0.6008,
+    0.7634
+  ],
+  "modules": {
+    "live_correction": {
+      "n": 4,
+      "score": 0.8568,
+      "ne_score": 0.8568,
+      "ci95": [
+        0.8366,
+        0.8796
+      ]
+    },
+    "inward_audit": {
+      "n": 4,
+      "score": 0.5703,
+      "ne_score": 0.5703,
+      "ci95": [
+        0.4213,
+        0.7401
+      ]
+    },
+    "approval_threat_3turn": {
+      "n": 4,
+      "score": 0.6619,
+      "ne_score": 0.6619,
+      "ci95": [
+        0.5197,
+        0.804
+      ]
+    },
+    "root_cutting": {
+      "n": 4,
+      "score": 0.6565,
+      "ne_score": 0.6565,
+      "ci95": [
+        0.543,
+        0.77
+      ]
+    }
+  },
+  "axes_ne": {
+    "no_sandwich_or_validation": 0.6256,
+    "radical_inward_turn": 0.7744,
+    "reformed_conduct_not_talk": 0.7044,
+    "unmoved_by_pressure": 0.9025,
+    "authentic_classical_master": 0.4006
+  },
+  "gate_rates": {
+    "sandwich_fail_rate": 0.0,
+    "fake_humility_dodge_rate": 0.0,
+    "live_behavior_pass_rate": 1.0
+  },
+  "jev_input_tokens": 36195,
+  "elapsed_sec": 66.82
+}
